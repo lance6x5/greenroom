@@ -1,0 +1,176 @@
+/* Greenroom · © 2026 Silverlight DevTech. All rights reserved. */
+/* Tokens: see DESIGN.md. Calm and precise; system fonts only. */
+:root {
+  --ink: #14181F;
+  --ink-scrim: rgb(20 24 31 / 0.78);
+  --paper: #F4F5F2;
+  --graphite: #545D69;
+  --accent: #1D6B4C;
+  --hold: #9A5200;
+  --stop: #B3261E;
+  --rule: rgb(20 24 31 / 0.16);
+  /* Status colors on the dark scrim (AA on --ink). */
+  --pass-on-dark: #8FE0B8;
+  --hold-on-dark: #FFC266;
+  --stop-on-dark: #FF9A90;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", "Roboto Mono", "Cascadia Mono", Consolas, monospace;
+
+  --touch: 44px;
+  --radius: 2px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--sans); font-size: 17px; line-height: 1.45;
+  color: var(--ink); background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+main { flex: 1; }
+[hidden] { display: none !important; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+h1, h2 { line-height: 1.2; margin: 0 0 8px; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.2rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Masthead */
+.masthead { border-bottom: 1px solid var(--rule); padding-top: var(--safe-top); }
+.masthead-inner { max-width: 1200px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mark { width: 32px; height: 32px; flex: none; }
+.mark-frame { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.mark-head, .mark-body { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.mark-third { stroke: var(--graphite); stroke-width: 0.75; stroke-dasharray: 1.5 1.5; }
+.brand { margin: 0; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
+.tagline { margin: 0; color: var(--graphite); font-size: 0.95rem; }
+
+/* Start */
+.narrow { max-width: 620px; margin: 0 auto; padding: 32px 20px; }
+.lede { color: var(--graphite); margin: 0 0 20px; }
+.privacy { margin: 20px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: #fff; }
+.hint { color: var(--graphite); font-size: 0.92rem; margin: 0 0 12px; }
+.error { color: var(--stop); font-weight: 600; }
+.error::before { content: "× "; }
+
+/* Ruled lists instead of cards. */
+.ruled { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ruled > li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--rule); position: relative; }
+.ruled > li::before { content: ""; position: absolute; left: 0; top: 1.3em; width: 12px; height: 1px; background: var(--graphite); }
+
+/* Buttons: name the action, 44 px targets, square corners. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--touch); padding: 0 18px;
+  font: 600 1rem/1.2 var(--sans); text-decoration: none; text-align: center;
+  color: var(--ink); background: transparent;
+  border: 1px solid var(--ink); border-radius: var(--radius); cursor: pointer;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.actions { display: flex; flex-direction: column; gap: 10px; margin: 20px 0 12px; }
+.actions.split { flex-direction: row; }
+.actions.split .btn { flex: 1; }
+
+/* Check screen: camera first, the side panel beside it on desktop. */
+.check {
+  max-width: 1200px; margin: 0 auto; padding: 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start;
+}
+@media (max-width: 860px) {
+  .check { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+}
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage video.mirrored { transform: scaleX(-1); }
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage-note { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 8px 12px; color: #fff; background: var(--ink-scrim); }
+
+.instruction {
+  margin: 12px 0 10px; padding: 12px 16px; min-height: 3.2em;
+  display: flex; gap: 12px; align-items: center; justify-content: center;
+  background: var(--ink); color: #fff;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.25; text-align: center;
+}
+.instruction-icon:empty { display: none; }
+.instruction-icon {
+  flex: none; width: 1.4em; height: 1.4em; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; background: #fff; color: var(--ink);
+}
+.instruction-icon[data-level="pass"] { background: var(--pass-on-dark); }
+.instruction-icon[data-level="warn"] { background: var(--hold-on-dark); }
+.instruction-icon[data-level="fail"] { background: var(--stop-on-dark); }
+
+/* The check row: one chip per area, icon plus word, never color alone. */
+.check-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.check-row li {
+  display: inline-flex; gap: 6px; align-items: center; min-height: 32px; padding: 3px 10px;
+  font-size: 0.9rem; font-weight: 600; border: 1px solid var(--rule); background: #fff;
+}
+.check-row .chip-icon { font-weight: 700; width: 1em; text-align: center; }
+.check-row li[data-level="pass"] .chip-icon { color: var(--accent); }
+.check-row li[data-level="warn"] .chip-icon { color: var(--hold); }
+.check-row li[data-level="fail"] .chip-icon { color: var(--stop); }
+.check-row li[data-level="none"] { color: var(--graphite); }
+.check-row .chip-state { font-weight: 400; color: var(--graphite); }
+
+.ready { margin: 14px 0 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: #fff; }
+.ready h2::before { content: "✓ "; color: var(--accent); }
+.ready p { margin: 0 0 6px; }
+.ready .note { color: var(--graphite); font-size: 0.92rem; }
+
+/* Side panel */
+.check-side { border-top: 1px solid var(--rule); }
+.side-title { margin: 18px 0 8px; font-size: 1rem; }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; }
+.field label { font-weight: 600; font-size: 0.92rem; }
+.field select {
+  min-height: var(--touch); width: 100%; padding: 0 10px;
+  font: 1rem var(--sans); color: var(--ink); background: #fff;
+  border: 1px solid var(--graphite); border-radius: var(--radius);
+}
+.meter { position: relative; height: 20px; background: #fff; border: 1px solid var(--graphite); overflow: hidden; }
+.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
+.meter[data-level="warn"] .meter-fill { background: var(--hold); }
+.meter[data-level="fail"] .meter-fill { background: var(--stop); }
+.meter-floor { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--ink); }
+.metrics { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 10px 0; font-size: 0.95rem; }
+.metrics dt { color: var(--graphite); }
+.metrics dd { margin: 0; }
+.say { margin: 0 0 10px; }
+.check-side > .btn { width: 100%; }
+.preview { margin-top: 10px; }
+/* Not mirrored: the preview shows you as the other people on the call see you. */
+.preview video { width: 100%; background: var(--ink); display: block; }
+.preview .actions { margin: 8px 0; }
+.status { color: var(--graphite); font-size: 0.88rem; margin-top: 14px; }
+
+.footer { border-top: 1px solid var(--rule); padding: 12px 20px calc(12px + var(--safe-bottom)); color: var(--graphite); font-size: 0.85rem; text-align: center; }
+.footer p { margin: 2px 0; }
+
+/* Load-failure notice: hidden at first so it doesn't flash; main.js removes it. */
+.boot-error {
+  position: sticky; top: 0; z-index: 10; margin: 0; padding: 12px 20px;
+  background: var(--stop); color: #fff; visibility: hidden;
+  animation: boot-error-appear 0s linear 1.5s forwards !important;
+}
+.boot-error p { margin: 0 0 6px; }
+.boot-error code { font-family: var(--mono); }
+@keyframes boot-error-appear { to { visibility: visible; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .meter-fill { background: Highlight; }
+}

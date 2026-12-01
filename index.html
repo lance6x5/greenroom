@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Greenroom · © 2026 Silverlight DevTech. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#14181F">
+  <!-- Nothing at runtime leaves this device: no third-party origins at all. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <meta name="description" content="A private check of your camera, light and microphone before a video call. Runs on your device; nothing is sent anywhere.">
+  <title>Greenroom: check how you look and sound before a call</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="src/ui/styles.css">
+  <script type="module" src="src/app/main.js"></script>
+</head>
+<body>
+
+<!-- Shown only if src/app/main.js never runs, e.g. when index.html is opened
+     straight from the folder (file://), where browsers block module scripts. -->
+<div class="boot-error" id="boot-error" role="alert">
+  <p><strong>Greenroom didn't load.</strong></p>
+  <p>Open it through its local server, not by opening index.html from the folder.
+    Double-click <code>start.cmd</code>, or run <code>node scripts/serve.mjs --open</code>.</p>
+</div>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect class="mark-frame" x="2.5" y="5.5" width="27" height="19" rx="1"/>
+      <circle class="mark-head" cx="16" cy="13" r="4"/>
+      <path class="mark-body" d="M9 24.5c1.2-4 4-6 7-6s5.8 2 7 6"/>
+      <line class="mark-third" x1="2.5" y1="11.8" x2="29.5" y2="11.8"/>
+    </svg>
+    <p class="brand">Greenroom</p>
+    <p class="tagline">A private check before your call</p>
+  </div>
+</header>
+
+<main id="main">
+  <section id="start" class="narrow" aria-labelledby="start-title">
+    <h1 id="start-title">Look and sound your best on your next call</h1>
+    <p class="lede">Before an interview or a meeting, Greenroom looks at your camera and listens to your microphone,
+      then tells you what to fix, one thing at a time.</p>
+    <ul class="ruled">
+      <li><strong>Framing:</strong> centered, a good size, eyes about a third from the top.</li>
+      <li><strong>Camera height:</strong> camera at eye level, not looking up your nose.</li>
+      <li><strong>Lighting:</strong> bright enough, not washed out, not backlit, even on both sides.</li>
+      <li><strong>Background:</strong> a gentle note if it looks busy.</li>
+      <li><strong>Microphone:</strong> level, background noise and distortion, from a test sentence.</li>
+    </ul>
+    <p class="privacy"><strong>Private by design.</strong> Everything runs in this browser tab. Nothing is uploaded,
+      nothing is recorded unless you ask for a preview, and the preview is thrown away unless you download it.
+      Greenroom remembers only which camera and microphone you picked.</p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="start-btn">Start the check</button>
+    </div>
+    <p class="hint">Your browser will ask to use your camera and microphone.</p>
+    <p class="error" id="start-error" role="alert" hidden></p>
+  </section>
+
+  <section id="check" class="check" aria-labelledby="check-title" hidden>
+    <h1 id="check-title" class="visually-hidden">Live check</h1>
+    <div class="check-main">
+      <div class="stage" id="stage">
+        <video id="video" class="mirrored" autoplay muted playsinline aria-label="Your camera, mirrored like a call app"></video>
+        <canvas id="overlay" class="overlay" aria-hidden="true"></canvas>
+        <p class="stage-note" id="stage-note" hidden></p>
+      </div>
+      <p class="instruction" id="instruction" aria-live="polite" aria-atomic="true">
+        <span class="instruction-icon" id="instruction-icon" aria-hidden="true"></span>
+        <span id="instruction-text">Starting the camera…</span>
+      </p>
+      <ul class="check-row" id="check-row" aria-label="Checks"></ul>
+      <section class="ready" id="ready" hidden aria-labelledby="ready-title">
+        <h2 id="ready-title">Ready for your call</h2>
+        <p id="ready-summary">Framing, camera height, lighting and microphone all look good.</p>
+        <p class="note" id="ready-note" hidden></p>
+      </section>
+    </div>
+
+    <aside class="check-side" aria-label="Devices and sound">
+      <h2 class="side-title">Devices</h2>
+      <div class="field">
+        <label for="camera-select">Camera</label>
+        <select id="camera-select"></select>
+      </div>
+      <div class="field">
+        <label for="mic-select">Microphone</label>
+        <select id="mic-select"></select>
+      </div>
+
+      <h2 class="side-title">Sound</h2>
+      <div class="meter" id="meter" role="meter" aria-label="Microphone level" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" aria-valuetext="Silent">
+        <div class="meter-fill" id="meter-fill"></div>
+        <div class="meter-floor" id="meter-floor" title="Noise floor"></div>
+      </div>
+      <dl class="metrics">
+        <dt>Level</dt><dd class="mono" id="level-db">–</dd>
+        <dt>Noise floor</dt><dd class="mono" id="floor-db">–</dd>
+        <dt>Speaking level</dt><dd class="mono" id="speech-db">Not tested yet</dd>
+      </dl>
+      <p class="say">Say out loud: <strong>"Testing, one, two, three."</strong></p>
+      <button type="button" class="btn" id="retest-btn">Test my voice again</button>
+
+      <h2 class="side-title">Preview</h2>
+      <p class="hint">Record 5 seconds to see and hear yourself. It stays in memory and is thrown away
+        when you record again or leave, unless you download it.</p>
+      <button type="button" class="btn" id="record-btn">Record a 5-second preview</button>
+      <div class="preview" id="preview" hidden>
+        <video id="preview-video" controls playsinline aria-label="Your preview recording"></video>
+        <div class="actions split">
+          <a class="btn" id="download-btn" download="greenroom-preview.webm" href="#">Download</a>
+          <button type="button" class="btn" id="discard-btn">Discard</button>
+        </div>
+      </div>
+      <p class="status" id="model-status" aria-live="polite">Loading face analysis…</p>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Greenroom runs entirely on this device. No network is tested and nothing is sent anywhere.</p>
+  <p>© 2026 Silverlight DevTech. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

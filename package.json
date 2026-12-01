@@ -1,0 +1,15 @@
+{
+  "name": "greenroom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Silverlight DevTech",
+  "description": "A private, on-device check of your camera, light and microphone before a video call. No dependencies: this file only sets the module type and the scripts.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs --open",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "test:browser": "node scripts/test-browser.mjs",
+    "typecheck": "node scripts/typecheck.mjs"
+  }
+}

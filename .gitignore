@@ -1,0 +1,13 @@
+# Greenroom · © 2026 Silverlight DevTech. All rights reserved.
+# Build or share output (there is no build step; nothing here belongs in git).
+dist/
+
+# Local certificates and keys (never share)
+.cert/
+
+# Throwaway browser profiles from test runs
+greenroom-test-*/
+.chrome-profile*/
+
+# Local editor and assistant settings
+.claude/

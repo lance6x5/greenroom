@@ -1,0 +1,13 @@
+{
+  "name": "Greenroom",
+  "short_name": "Greenroom",
+  "description": "A private check of your camera, light and microphone before a video call. Runs on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F5F2",
+  "theme_color": "#14181F",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
