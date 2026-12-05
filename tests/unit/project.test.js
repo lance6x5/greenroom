@@ -16,7 +16,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 function walk(dir) {
   return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
     const rel = path.posix.join(dir, e.name);
-    if (e.isDirectory()) return [".git", "vendor", "models", "node_modules", "dist", ".cert", ".claude"].includes(e.name) ? [] : walk(rel);
+    if (e.isDirectory()) return [".git", "vendor", "models", "node_modules", "dist", ".cert"].includes(e.name) ? [] : walk(rel);
     return [rel];
   });
 }
