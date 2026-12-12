@@ -25,7 +25,8 @@ const els = {
   instruction: $("instruction"), instructionIcon: $("instruction-icon"), instructionText: $("instruction-text"),
   row: $("check-row"), ready: $("ready"), readySummary: $("ready-summary"), readyNote: $("ready-note"),
   cameraSelect: /** @type {HTMLSelectElement} */ ($("camera-select")), micSelect: /** @type {HTMLSelectElement} */ ($("mic-select")),
-  meter: $("meter"), meterFill: $("meter-fill"), meterFloor: $("meter-floor"),
+  mirror: $("mirror"), bulbs: /** @type {HTMLElement[]} */ ([...document.querySelectorAll("#mirror .bulb")]),
+  meter: $("meter"),
   levelDb: $("level-db"), floorDb: $("floor-db"), speechDb: $("speech-db"),
   retest: /** @type {HTMLButtonElement} */ ($("retest-btn")), record: /** @type {HTMLButtonElement} */ ($("record-btn")),
   preview: $("preview"), previewVideo: /** @type {HTMLVideoElement} */ ($("preview-video")),
@@ -33,8 +34,18 @@ const els = {
   modelStatus: $("model-status"),
 };
 
-const ICON = { pass: "✓", warn: "!", fail: "×" };
-const WORD = { pass: "good", warn: "check", fail: "fix" };
+/** Small stroked icons, drawn inline so they follow the text color. @param {string} d */
+const svgIcon = (d) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICON = {
+  pass: svgIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  warn: svgIcon('<path d="M12 5v8.5"/><path d="M12 18.5v.01"/>'),
+  fail: svgIcon('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'),
+  none: svgIcon('<path d="M7 12h.01M12 12h.01M17 12h.01"/>'),
+};
+const WORD = { pass: "passed", warn: "check", fail: "fix" };
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+els.bulbs.forEach((b, i) => b.style.setProperty("--i", String(i)));
 const PREVIEW_MS = 5000;
 const VISION_INTERVAL_MS = 80;
 const AUDIO_INTERVAL_MS = 50;
@@ -262,9 +273,11 @@ function frame(now) {
   }
   const shown = state.instruction.update(next, now);
   renderInstruction(shown);
-  renderChips(checks, now);
+  const levels = renderChips(checks, now);
   renderMeter();
-  renderReady(shown.key === "ready" && !visionPending, checks);
+  const ready = shown.key === "ready" && !visionPending;
+  renderReady(ready, checks);
+  renderBulbs(levels, ready);
   drawOverlay(
     els.overlay,
     hasVideo && state.lastVision ? state.lastVision : null,
@@ -279,12 +292,29 @@ function frame(now) {
 function renderInstruction(i) {
   if (state.shownText === i.text) return;
   state.shownText = i.text;
-  els.instructionIcon.textContent = ICON[i.level];
+  els.instructionIcon.innerHTML = ICON[i.level];
   els.instructionIcon.dataset.level = i.level;
   els.instructionText.textContent = i.text;
+  // A new cue arrives: a short rise so the change is noticed.
+  if (!reducedMotion.matches) {
+    els.instructionText.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
+  }
 }
 
-/** @param {Check[]} checks @param {number} now */
+/**
+ * The mirror's bulbs light clockwise from the bottom left, in proportion to
+ * the checks that pass (a "check" counts half); all of them when you're ready.
+ * @param {(Level | null)[]} levels @param {boolean} ready
+ */
+function renderBulbs(levels, ready) {
+  const score = levels.reduce((s, l) => s + (l === "pass" ? 1 : l === "warn" ? 0.5 : 0), 0) / Math.max(1, levels.length);
+  const lit = ready ? els.bulbs.length : Math.round(els.bulbs.length * score);
+  if (els.mirror.dataset.lit === String(lit)) return;
+  els.mirror.dataset.lit = String(lit);
+  els.bulbs.forEach((b, i) => b.toggleAttribute("data-on", i < lit));
+}
+
+/** @param {Check[]} checks @param {number} now @returns {(Level | null)[]} */
 function renderChips(checks, now) {
   const groups = groupLevels(checks);
   if (els.row.children.length !== groups.length) {
@@ -298,15 +328,16 @@ function renderChips(checks, now) {
       }),
     );
   }
-  groups.forEach((g, i) => {
+  return groups.map((g, i) => {
     const h = /** @type {Hysteresis<{ key: string, level: Level | null }>} */ (state.chips.get(g.id));
     const level = h.update({ key: String(g.level), level: g.level }, now).level;
     const li = /** @type {HTMLElement} */ (els.row.children[i]);
     const key = level ?? "none";
-    if (li.dataset.level === key) return;
+    if (li.dataset.level === key) return level;
     li.dataset.level = key;
-    /** @type {HTMLElement} */ (li.querySelector(".chip-icon")).textContent = level ? ICON[level] : "…";
+    /** @type {HTMLElement} */ (li.querySelector(".chip-icon")).innerHTML = ICON[key];
     /** @type {HTMLElement} */ (li.querySelector(".chip-state")).textContent = level ? WORD[level] : "waiting";
+    return level;
   });
 }
 
@@ -315,8 +346,9 @@ function renderMeter() {
   const has = !!state.audioStream;
   const db = has ? a.levelDb : -120;
   const frac = meterFraction(db);
-  els.meterFill.style.width = `${(frac * 100).toFixed(1)}%`;
-  els.meterFloor.style.left = `${(meterFraction(a.noiseFloorDb) * 100).toFixed(1)}%`;
+  // The VU needle and the noise-floor mark turn with these (0 = far left, 1 = 0 dB).
+  els.meter.style.setProperty("--level", frac.toFixed(3));
+  els.meter.style.setProperty("--floor", meterFraction(a.noiseFloorDb).toFixed(3));
   els.meter.dataset.level = a.peakDb >= -1 ? "fail" : db > THRESHOLDS.audio.loudDb ? "warn" : "pass";
   els.meter.setAttribute("aria-valuenow", String(Math.round(Math.max(-60, db))));
   els.meter.setAttribute("aria-valuetext", has ? (db <= -60 ? "Silent" : `${Math.round(db)} dB`) : "No microphone");
@@ -329,6 +361,7 @@ function renderMeter() {
 /** @param {boolean} ready @param {Check[]} checks */
 function renderReady(ready, checks) {
   els.ready.hidden = !ready;
+  els.check.toggleAttribute("data-ready", ready);
   if (!ready) return;
   const bg = checks.find((c) => c.id === "background");
   const busy = bg?.level === "warn";

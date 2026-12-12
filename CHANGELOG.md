@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-11
+- A new look: backstage at an Art Deco theatre. The dark theme (the main one) is deep theatre green and black with marquee gold and cream lettering; with a light system setting you get a cream theatre programme printed in green ink with gold rules. Headings use the Art Deco face Limelight and the rest uses Figtree, both bundled with the app, so nothing is downloaded.
+- Your camera sits in a dressing-room mirror ringed with round bulbs. The bulbs light up, one after another, as the checks pass.
+- The checks are a strip of ticket stubs: each one shows its icon and a word, and is stamped "Passed" (with the stub torn a little) when it's done.
+- The microphone level is a stage VU meter with a needle, a red loud zone, a peak lamp and a green mark for the noise floor.
+- When everything passes, the curtains part on "You're on".
+- The start page is laid out like a theatre programme, with each check as an act. Every check still works the same way, with the same instructions, keyboard use and saved camera and microphone choice. Animations stay off if your system asks for reduced motion.
+
 ## 0.1.3 — 2026-12-01
 - Every version is now tagged on GitHub (v0.1.3 and on) and has a release, so the version history is easy to browse.
 

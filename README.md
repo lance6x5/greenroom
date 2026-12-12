@@ -15,8 +15,9 @@ and listens to your microphone, then tells you, one fix at a time, how to look a
 | Background | Busy or cluttered background (edge density around you). Advisory only | "Your background looks busy… (Optional)" |
 | Microphone | Live meter, noise floor, speaking level from a test sentence, distortion | "Say: \"Testing, one, two, three.\"" |
 
-Each area shows pass (✓), check (!) or fix (×). The instruction line shows the most important fix first and
-waits a moment before changing, so it doesn't flicker. When everything passes you get a **Ready** summary.
+Each area shows pass (✓), check (!) or fix (×), on a ticket stub that's stamped when it passes, and the bulbs
+round the mirror light up as the checks pass. The instruction line shows the most important fix first and
+waits a moment before changing, so it doesn't flicker. When everything passes the curtains part on **You're on**.
 Network quality is not tested.
 
 You can record a 5-second preview to see and hear yourself as others will. It stays in memory, and it's
@@ -83,6 +84,7 @@ src/guidance/            instruction priority, wording and hysteresis
 src/vision/              MediaPipe loading (GPU, falling back to CPU) and the per-frame engine
 src/config/thresholds.js every pass/warn/fail limit
 src/ui/                  styles.css, overlay.js
+fonts/                   Limelight and Figtree (SIL Open Font License); see THIRD-PARTY-NOTICES.md
 vendor/, models/         MediaPipe and the face model, byte-for-byte; see THIRD-PARTY-NOTICES.md
 scripts/                 serve.mjs, serve.ps1, typecheck.mjs, test-browser.mjs
 tests/unit/, tests/browser/

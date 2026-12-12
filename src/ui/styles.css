@@ -1,33 +1,144 @@
 /* Greenroom · © 2026 Silverlight DevTech. All rights reserved. */
-/* Tokens: see DESIGN.md. Calm and precise; system fonts only. */
-:root {
-  --ink: #14181F;
-  --ink-scrim: rgb(20 24 31 / 0.78);
-  --paper: #F4F5F2;
-  --graphite: #545D69;
-  --accent: #1D6B4C;
-  --hold: #9A5200;
-  --stop: #B3261E;
-  --rule: rgb(20 24 31 / 0.16);
-  /* Status colors on the dark scrim (AA on --ink). */
-  --pass-on-dark: #8FE0B8;
-  --hold-on-dark: #FFC266;
-  --stop-on-dark: #FF9A90;
+/* Backstage of an Art Deco theatre. Tokens: see DESIGN.md.
+   Dark (the main look): theatre green and black, marquee gold, cream programme text.
+   Light: a cream theatre programme printed in green ink with gold rules. */
 
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+@font-face {
+  font-family: "Limelight";
+  src: url("../../fonts/limelight-latin-400-normal.woff") format("woff");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../../fonts/figtree-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../../fonts/figtree-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../../fonts/figtree-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  /* Page and surfaces */
+  --bg: #0A1D16;
+  --bg-stripe: rgb(226 182 90 / 0.035);
+  --surface: #0F3B2E;
+  --surface-sunk: #0B2A21;
+  --ink: #F3E9D2;
+  --ink-muted: #CDBF9F;
+  /* Marquee gold */
+  --gold: #E2B65A;
+  --gold-bright: #F0C870;
+  --gold-rule: rgb(226 182 90 / 0.5);
+  --gold-faint: rgb(226 182 90 / 0.16);
+  --ui-border: #E2B65A;
+  /* Buttons */
+  --btn-bg: #E2B65A;
+  --btn-bg-hover: #F0C870;
+  --btn-ink: #14110A;
+  --btn-ghost-hover: rgb(226 182 90 / 0.14);
+  /* The cue line under the mirror */
+  --cue-bg: #050F0B;
+  --cue-ink: #F3E9D2;
+  --cue-pass: #9BE3B4;
+  --cue-warn: #FFC266;
+  --cue-fail: #FF9A90;
+  /* Status on page surfaces (always with an icon and a word) */
+  --pass: #9BE3B4;
+  --warn: #FFC266;
+  --fail: #FF9A90;
+  --focus: #F0C870;
+  /* The mirror */
+  --frame: #070B09;
+  --frame-edge: #E2B65A;
+  --stage: #000000;
+  --scrim: rgb(5 15 11 / 0.84);
+  --scrim-ink: #F3E9D2;
+  --bulb-off: #2C3A33;
+  --bulb-off-ring: rgb(243 233 210 / 0.22);
+  --bulb-on: #FFF1C9;
+  --bulb-on-edge: #F0C870;
+  --bulb-glow: rgb(255 196 92 / 0.75);
+  /* The VU meter: a lamp-lit cream face in both themes */
+  --vu-bezel: #050F0B;
+  --vu-face: #F2E6C4;
+  --vu-face-warm: #E9D49E;
+  --vu-ink: #2A2110;
+  --vu-loud: #B3261E;
+  --vu-needle: #1A1408;
+  --vu-floor: #1D6B4C;
+  --vu-peak-off: #6E5F45;
+  /* Curtain call */
+  --curtain-dark: #0B3125;
+  --curtain-light: #1A5B48;
+  --fringe: #E2B65A;
+  --ticket: #13463A;
+  --ticket-ink: #F3E9D2;
+  --error-bg: #B3261E;
+  --error-ink: #FFFFFF;
+
+  --display: "Limelight", "Poiret One", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", "Roboto Mono", "Cascadia Mono", Consolas, monospace;
 
   --touch: 44px;
-  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #F3EBD8;
+    --bg-stripe: rgb(15 59 46 / 0.03);
+    --surface: #FBF6EA;
+    --surface-sunk: #EFE5CC;
+    --ink: #0F3B2E;
+    --ink-muted: #46594F;
+    --gold: #7E5C12;
+    --gold-bright: #9A7422;
+    --gold-rule: rgb(154 116 34 / 0.55);
+    --gold-faint: rgb(154 116 34 / 0.16);
+    --ui-border: #9A7422;
+    --btn-bg: #0F3B2E;
+    --btn-bg-hover: #145040;
+    --btn-ink: #F8F0DC;
+    --btn-ghost-hover: rgb(15 59 46 / 0.07);
+    --cue-bg: #0F3B2E;
+    --cue-ink: #F8F0DC;
+    --pass: #1D6B4C;
+    --warn: #9A5200;
+    --fail: #B3261E;
+    --focus: #0F3B2E;
+    --frame: #0F3B2E;
+    --frame-edge: #C9A04A;
+    --bulb-off: #2F5A4C;
+    --bulb-off-ring: rgb(248 240 220 / 0.3);
+    --vu-bezel: #0F3B2E;
+    --curtain-dark: #0F3B2E;
+    --curtain-light: #2A6E58;
+    --fringe: #C9A04A;
+    --ticket: #FFFDF6;
+    --ticket-ink: #0F3B2E;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  font-family: var(--sans); font-size: 17px; line-height: 1.45;
-  color: var(--ink); background: var(--paper);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  /* Fine vertical pinstripes, like the velvet of a box-office wall. */
+  background-image: repeating-linear-gradient(90deg, var(--bg-stripe) 0 1px, transparent 1px 7px);
   -webkit-text-size-adjust: 100%;
   min-height: 100vh; display: flex; flex-direction: column;
 }
@@ -38,139 +149,374 @@ main { flex: 1; }
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-h1, h2 { line-height: 1.2; margin: 0 0 8px; }
-h1 { font-size: 1.9rem; }
-h2 { font-size: 1.2rem; }
-a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2 { line-height: 1.15; margin: 0 0 10px; font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 2.6rem); }
+h2 { font-size: 1.3rem; }
+a { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-/* Masthead */
-.masthead { border-bottom: 1px solid var(--rule); padding-top: var(--safe-top); }
-.masthead-inner { max-width: 1200px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.mark { width: 32px; height: 32px; flex: none; }
-.mark-frame { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.mark-head, .mark-body { fill: none; stroke: var(--accent); stroke-width: 1.5; }
-.mark-third { stroke: var(--graphite); stroke-width: 0.75; stroke-dasharray: 1.5 1.5; }
-.brand { margin: 0; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.01em; }
-.tagline { margin: 0; color: var(--graphite); font-size: 0.95rem; }
+/* ---- Marquee masthead ------------------------------------------------------ */
+.masthead {
+  position: relative; padding-top: var(--safe-top);
+  background-color: var(--surface-sunk);
+  /* A static sunburst behind the sign, as on a deco proscenium. */
+  background-image: repeating-conic-gradient(from -90deg at 50% 120%, var(--gold-faint) 0 2deg, transparent 2deg 9deg);
+  border-bottom: 1px solid var(--gold-rule);
+}
+.masthead::before, .masthead::after {
+  /* Rows of marquee bulbs along the top and bottom edges. */
+  content: ""; position: absolute; left: 0; right: 0; height: 8px;
+  background: radial-gradient(circle, var(--gold) 0 2px, transparent 2.6px) 4px 50% / 18px 8px repeat-x;
+  opacity: 0.85;
+}
+.masthead::before { top: calc(var(--safe-top) + 4px); }
+.masthead::after { bottom: 4px; }
+.masthead-inner {
+  max-width: 1200px; margin: 0 auto; padding: 22px 20px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 4px 14px; flex-wrap: wrap;
+}
+.mark { width: 34px; height: 34px; flex: none; }
+.mark-arch, .mark-glass { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linejoin: round; }
+.mark-bulb { fill: var(--gold); }
+.brand {
+  margin: 0; font-family: var(--display); font-size: 1.7rem; line-height: 1; letter-spacing: 0.08em;
+  color: var(--gold); text-transform: uppercase;
+}
+.tagline {
+  margin: 0; color: var(--ink-muted); font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding-left: 14px; border-left: 1px solid var(--gold-rule);
+}
 
-/* Start */
-.narrow { max-width: 620px; margin: 0 auto; padding: 32px 20px; }
-.lede { color: var(--graphite); margin: 0 0 20px; }
-.privacy { margin: 20px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: #fff; }
-.hint { color: var(--graphite); font-size: 0.92rem; margin: 0 0 12px; }
-.error { color: var(--stop); font-weight: 600; }
+/* ---- Start: a theatre programme ---------------------------------------------- */
+.playbill { max-width: 700px; margin: 0 auto; padding: 36px 20px 40px; }
+.playbill-sheet {
+  position: relative; padding: 36px 40px 30px;
+  background: var(--surface);
+  border: 1px solid var(--gold-rule);
+  outline: 1px solid var(--gold-rule); outline-offset: -8px;
+}
+/* Stepped deco corners. */
+.playbill-sheet::before, .playbill-sheet::after {
+  content: ""; position: absolute; width: 26px; height: 26px; pointer-events: none;
+  border: 2px solid var(--gold);
+}
+.playbill-sheet::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.playbill-sheet::after { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+.eyebrow {
+  margin: 0 0 14px; display: flex; align-items: center; gap: 12px;
+  color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+}
+.eyebrow::before, .eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--gold-rule); }
+.playbill h1 { text-align: center; color: var(--ink); }
+.lede { color: var(--ink-muted); margin: 0 auto 24px; text-align: center; max-width: 34em; }
+.programme { list-style: none; margin: 0; padding: 0; counter-reset: act; border-top: 1px solid var(--gold-rule); }
+.programme > li {
+  counter-increment: act; position: relative;
+  padding: 12px 0 12px 64px; border-bottom: 1px solid var(--gold-rule);
+}
+.programme > li::before {
+  content: "Act " counter(act, upper-roman); position: absolute; left: 0; top: 13px;
+  font-family: var(--display); color: var(--gold); font-size: 0.95rem; letter-spacing: 0.04em;
+}
+.programme strong { font-weight: 700; }
+.privacy {
+  margin: 24px 0 0; padding: 14px 18px;
+  background: var(--surface-sunk); border-left: 3px solid var(--gold);
+}
+.hint { color: var(--ink-muted); font-size: 0.92rem; margin: 0 0 12px; }
+.playbill .hint { text-align: center; }
+.error { color: var(--fail); font-weight: 600; text-align: center; }
 .error::before { content: "× "; }
 
-/* Ruled lists instead of cards. */
-.ruled { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.ruled > li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--rule); position: relative; }
-.ruled > li::before { content: ""; position: absolute; left: 0; top: 1.3em; width: 12px; height: 1px; background: var(--graphite); }
-
-/* Buttons: name the action, 44 px targets, square corners. */
+/* ---- Buttons --------------------------------------------------------------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: var(--touch); padding: 0 18px;
-  font: 600 1rem/1.2 var(--sans); text-decoration: none; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--touch); padding: 0 20px;
+  font: 600 1rem/1.2 var(--sans); letter-spacing: 0.02em; text-decoration: none; text-align: center;
   color: var(--ink); background: transparent;
-  border: 1px solid var(--ink); border-radius: var(--radius); cursor: pointer;
+  border: 1px solid var(--ui-border); border-radius: 0; cursor: pointer;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease), transform 180ms var(--ease);
 }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.actions { display: flex; flex-direction: column; gap: 10px; margin: 20px 0 12px; }
-.actions.split { flex-direction: row; }
+.btn:hover { background: var(--btn-ghost-hover); }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  min-height: 56px; padding: 0 34px; font-size: 1.08rem;
+  background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink);
+  /* A thin inner rule, like the border of a printed ticket. */
+  box-shadow: inset 0 0 0 3px var(--btn-bg), inset 0 0 0 4px var(--btn-ink);
+}
+.btn.primary:hover { background: var(--btn-bg-hover); box-shadow: inset 0 0 0 3px var(--btn-bg-hover), inset 0 0 0 4px var(--btn-ink); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 26px 0 12px; }
+.actions.split { flex-direction: row; align-items: stretch; }
 .actions.split .btn { flex: 1; }
 
-/* Check screen: camera first, the side panel beside it on desktop. */
+/* ---- Check screen ------------------------------------------------------------ */
 .check {
-  max-width: 1200px; margin: 0 auto; padding: 20px;
-  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start;
+  max-width: 1240px; margin: 0 auto; padding: 24px 20px 28px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start;
 }
-@media (max-width: 860px) {
-  .check { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+@media (max-width: 900px) {
+  .check { grid-template-columns: minmax(0, 1fr); padding: 14px 12px 20px; gap: 20px; }
 }
-.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+
+/* The dressing-room mirror. */
+.mirror {
+  --bulb: 15px; --pad: 32px;
+  position: relative; padding: var(--pad);
+  background: var(--frame);
+  border: 2px solid var(--frame-edge);
+  box-shadow: inset 0 0 0 5px var(--frame), inset 0 0 0 6px var(--gold-rule);
+  transition: box-shadow 400ms var(--ease);
+}
+.check[data-ready] .mirror {
+  box-shadow: inset 0 0 0 5px var(--frame), inset 0 0 0 6px var(--gold-rule), 0 0 36px -6px var(--bulb-glow);
+}
+.bulbs > div { position: absolute; display: flex; justify-content: space-around; align-items: center; }
+.bulbs-top { top: 0; left: var(--pad); right: var(--pad); height: var(--pad); }
+.bulbs-left, .bulbs-right { top: var(--pad); bottom: 0; width: var(--pad); flex-direction: column; }
+.bulbs-left { left: 0; flex-direction: column-reverse; }
+.bulbs-right { right: 0; }
+.bulb {
+  width: var(--bulb); height: var(--bulb); border-radius: 50%; flex: none;
+  background: var(--bulb-off);
+  box-shadow: inset 0 0 0 1px var(--bulb-off-ring);
+  transition: background-color 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+.bulb[data-on] {
+  background: radial-gradient(circle at 40% 35%, var(--bulb-on) 0 35%, var(--bulb-on-edge) 75%);
+  box-shadow: 0 0 0 1px var(--bulb-on-edge), 0 0 12px 2px var(--bulb-glow);
+  transition-delay: calc(var(--i, 0) * 28ms);
+}
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--stage);
+  outline: 1px solid var(--gold-rule); outline-offset: 3px;
+}
 .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .stage video.mirrored { transform: scaleX(-1); }
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.stage-note { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 8px 12px; color: #fff; background: var(--ink-scrim); }
+.stage-note { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 10px 14px; color: var(--scrim-ink); background: var(--scrim); border-left: 3px solid var(--gold); }
 
+/* The cue: one instruction at a time. */
 .instruction {
-  margin: 12px 0 10px; padding: 12px 16px; min-height: 3.2em;
-  display: flex; gap: 12px; align-items: center; justify-content: center;
-  background: var(--ink); color: #fff;
-  font-size: clamp(1.15rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.25; text-align: center;
+  position: relative; margin: 16px 0 14px; padding: 14px 20px; min-height: 3.4em;
+  display: flex; gap: 14px; align-items: center; justify-content: center;
+  background: var(--cue-bg); color: var(--cue-ink);
+  border-top: 1px solid var(--gold-rule); border-bottom: 1px solid var(--gold-rule);
+  box-shadow: 0 -4px 0 -3px var(--gold-rule), 0 4px 0 -3px var(--gold-rule);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 600; line-height: 1.3; text-align: center;
 }
 .instruction-icon:empty { display: none; }
 .instruction-icon {
-  flex: none; width: 1.4em; height: 1.4em; border-radius: 50%;
+  flex: none; width: 1.6em; height: 1.6em; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  font-weight: 700; background: #fff; color: var(--ink);
+  color: var(--cue-ink); box-shadow: inset 0 0 0 2px currentColor;
 }
-.instruction-icon[data-level="pass"] { background: var(--pass-on-dark); }
-.instruction-icon[data-level="warn"] { background: var(--hold-on-dark); }
-.instruction-icon[data-level="fail"] { background: var(--stop-on-dark); }
+.instruction-icon svg { width: 62%; height: 62%; }
+.instruction-icon[data-level="pass"] { color: var(--cue-pass); }
+.instruction-icon[data-level="warn"] { color: var(--cue-warn); }
+.instruction-icon[data-level="fail"] { color: var(--cue-fail); }
 
-/* The check row: one chip per area, icon plus word, never color alone. */
-.check-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+/* The checks: a strip of ticket stubs, stamped as each one passes. */
+.check-row {
+  list-style: none; margin: 0; padding: 0; counter-reset: stub;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+}
+@media (max-width: 760px) {
+  .check-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .check-row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .check-row li {
-  display: inline-flex; gap: 6px; align-items: center; min-height: 32px; padding: 3px 10px;
-  font-size: 0.9rem; font-weight: 600; border: 1px solid var(--rule); background: #fff;
+  counter-increment: stub; position: relative; min-width: 0;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px;
+  align-items: center; min-height: 70px; padding: 9px 10px 9px 6px;
+  background: var(--ticket); color: var(--ticket-ink);
+  border: 1px solid var(--gold-rule);
+  /* Notches cut into both ends, like a real ticket. */
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 6px, black 6.5px) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, transparent 6px, black 6.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent 6px, black 6.5px) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 6px, black 6.5px) right / 51% 100% no-repeat;
 }
-.check-row .chip-icon { font-weight: 700; width: 1em; text-align: center; }
-.check-row li[data-level="pass"] .chip-icon { color: var(--accent); }
-.check-row li[data-level="warn"] .chip-icon { color: var(--hold); }
-.check-row li[data-level="fail"] .chip-icon { color: var(--stop); }
-.check-row li[data-level="none"] { color: var(--graphite); }
-.check-row .chip-state { font-weight: 400; color: var(--graphite); }
+/* The perforation between the stub and the ticket. */
+.check-row li::after {
+  content: ""; position: absolute; top: 8px; bottom: 8px; left: 46px;
+  border-left: 1.5px dashed var(--gold-rule);
+}
+.check-row .chip-icon {
+  grid-row: 1 / span 2; justify-self: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-muted); box-shadow: inset 0 0 0 1.5px currentColor;
+  transition: transform 260ms var(--ease);
+}
+.check-row .chip-icon svg { width: 16px; height: 16px; }
+.check-row .chip-label {
+  font-weight: 700; font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere;
+}
+.check-row .chip-label::before {
+  content: "No. " counter(stub); display: block; margin-bottom: 1px;
+  font-family: var(--display); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gold);
+}
+.check-row .chip-state {
+  justify-self: start; margin-top: 5px; padding: 1px 7px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-muted); border: 1.5px dashed currentColor;
+}
+.check-row li[data-level="pass"] .chip-icon, .check-row li[data-level="pass"] .chip-state { color: var(--pass); }
+.check-row li[data-level="warn"] .chip-icon, .check-row li[data-level="warn"] .chip-state { color: var(--warn); }
+.check-row li[data-level="fail"] .chip-icon, .check-row li[data-level="fail"] .chip-state { color: var(--fail); }
+.check-row li[data-level="pass"] .chip-state,
+.check-row li[data-level="warn"] .chip-state,
+.check-row li[data-level="fail"] .chip-state { border-style: solid; border-width: 2px; }
+/* Passed: the stub is torn a little and the ticket is stamped. */
+.check-row li[data-level="pass"] .chip-icon { transform: rotate(-12deg) translateX(-2px); }
+.check-row li[data-level="pass"] .chip-state { transform: rotate(-5deg); animation: stamp 280ms var(--ease) both; }
+@keyframes stamp {
+  from { transform: rotate(-5deg) scale(1.7); opacity: 0; }
+  to { transform: rotate(-5deg) scale(1); opacity: 1; }
+}
 
-.ready { margin: 14px 0 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: #fff; }
-.ready h2::before { content: "✓ "; color: var(--accent); }
+/* Curtain call. */
+.ready {
+  position: relative; margin: 16px 0 0; overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--gold-rule);
+  outline: 1px solid var(--gold-rule); outline-offset: -6px;
+}
+.ready::before, .ready::after {
+  /* The drapes: velvet folds that part when you're ready, then stay gathered at the sides. */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain-light) 13px, var(--curtain-dark) 26px);
+  border-bottom: 5px solid var(--fringe);
+  animation: 1100ms var(--ease) both;
+}
+.ready::before { left: 0; transform: translateX(-86%); animation-name: curtain-left; }
+.ready::after { right: 0; transform: translateX(86%); animation-name: curtain-right; }
+@keyframes curtain-left { from { transform: translateX(0); } to { transform: translateX(-86%); } }
+@keyframes curtain-right { from { transform: translateX(0); } to { transform: translateX(86%); } }
+.ready-inner { position: relative; padding: 34px 16% 22px; text-align: center; }
+/* The valance: a scalloped pelmet with a gold edge, over the drapes. */
+.ready-inner::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(var(--curtain-dark), var(--curtain-dark)) top / 100% 10px no-repeat,
+    radial-gradient(circle at 50% 0, var(--curtain-dark) 0 9px, var(--fringe) 9px 11px, transparent 11.5px) 0 10px / 22px 12px repeat-x;
+}
+.ready-eyebrow {
+  margin: 0 0 4px; color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.ready h2 {
+  font-size: clamp(2rem, 5vw, 2.8rem); color: var(--gold); margin-bottom: 6px;
+  animation: lights-up 900ms 500ms var(--ease) both;
+}
+@keyframes lights-up { from { opacity: 0; letter-spacing: 0.2em; } to { opacity: 1; letter-spacing: 0.01em; } }
 .ready p { margin: 0 0 6px; }
-.ready .note { color: var(--graphite); font-size: 0.92rem; }
+.ready .note { color: var(--ink-muted); font-size: 0.92rem; }
 
-/* Side panel */
-.check-side { border-top: 1px solid var(--rule); }
-.side-title { margin: 18px 0 8px; font-size: 1rem; }
-.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 10px; }
+/* ---- Side panel: the call board ---------------------------------------------- */
+.check-side {
+  padding: 6px 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--gold-rule);
+  outline: 1px solid var(--gold-rule); outline-offset: -6px;
+}
+.side-title {
+  margin: 20px 0 10px; display: flex; align-items: center; gap: 10px;
+  font-size: 1.15rem; color: var(--gold);
+}
+.side-title::after { content: ""; flex: 1; height: 1px; background: var(--gold-rule); }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; }
 .field label { font-weight: 600; font-size: 0.92rem; }
 .field select {
   min-height: var(--touch); width: 100%; padding: 0 10px;
-  font: 1rem var(--sans); color: var(--ink); background: #fff;
-  border: 1px solid var(--graphite); border-radius: var(--radius);
+  font: 1rem var(--sans); color: var(--ink); background: var(--surface-sunk);
+  border: 1px solid var(--ui-border); border-radius: 0;
 }
-.meter { position: relative; height: 20px; background: #fff; border: 1px solid var(--graphite); overflow: hidden; }
-.meter-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
-.meter[data-level="warn"] .meter-fill { background: var(--hold); }
-.meter[data-level="fail"] .meter-fill { background: var(--stop); }
-.meter-floor { position: absolute; top: 0; bottom: 0; width: 2px; left: 0; background: var(--ink); }
-.metrics { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 10px 0; font-size: 0.95rem; }
-.metrics dt { color: var(--graphite); }
-.metrics dd { margin: 0; }
-.say { margin: 0 0 10px; }
-.check-side > .btn { width: 100%; }
-.preview { margin-top: 10px; }
-/* Not mirrored: the preview shows you as the other people on the call see you. */
-.preview video { width: 100%; background: var(--ink); display: block; }
-.preview .actions { margin: 8px 0; }
-.status { color: var(--graphite); font-size: 0.88rem; margin-top: 14px; }
+.field select option { background: var(--surface); color: var(--ink); }
 
-.footer { border-top: 1px solid var(--rule); padding: 12px 20px calc(12px + var(--safe-bottom)); color: var(--graphite); font-size: 0.85rem; text-align: center; }
+/* The VU meter. */
+.meter {
+  position: relative; padding: 8px 8px 4px; background: var(--vu-bezel);
+  border: 1px solid var(--gold-rule);
+}
+.vu {
+  display: block; width: 100%; height: auto;
+  background: radial-gradient(ellipse at 50% 100%, var(--vu-face) 0 55%, var(--vu-face-warm) 100%);
+  box-shadow: inset 0 0 0 1px var(--gold-rule);
+}
+.vu-scale { fill: none; stroke: var(--vu-ink); stroke-width: 1.5; }
+.vu-loud { fill: none; stroke: var(--vu-loud); stroke-width: 6; }
+.vu-ticks { fill: none; stroke: var(--vu-ink); stroke-width: 1.5; stroke-linecap: round; }
+.vu-numbers text { font: 600 11px var(--sans); fill: var(--vu-ink); text-anchor: middle; }
+.vu-word { font: 400 22px var(--display); fill: var(--vu-ink); text-anchor: middle; letter-spacing: 0.1em; }
+.vu-peak { fill: var(--vu-peak-off); stroke: var(--vu-ink); stroke-width: 1; transition: fill 120ms linear; }
+.vu-peak-label { font: 700 7.5px var(--sans); fill: var(--vu-ink); text-anchor: middle; letter-spacing: 0.1em; }
+.meter[data-level="warn"] .vu-peak { fill: var(--cue-warn); }
+.meter[data-level="fail"] .vu-peak { fill: var(--vu-loud); }
+.vu-needle, .vu-floor { transform-box: view-box; transform-origin: 120px 128px; }
+.vu-needle { transform: rotate(calc(var(--level, 0) * 100deg - 50deg)); transition: transform 90ms linear; }
+.vu-needle line { stroke: var(--vu-needle); stroke-width: 2; stroke-linecap: round; }
+.vu-floor { transform: rotate(calc(var(--floor, 0) * 100deg - 50deg)); transition: transform 300ms var(--ease); }
+.vu-floor path { fill: var(--vu-floor); }
+.vu-cap { fill: var(--vu-needle); stroke: var(--vu-face-warm); stroke-width: 2; }
+
+.metrics { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 12px 0; font-size: 0.95rem; }
+.metrics dt, .metrics dd { padding: 5px 0; border-bottom: 1px dotted var(--gold-rule); }
+.metrics dt { color: var(--ink-muted); padding-right: 14px; }
+.metrics dd { margin: 0; text-align: right; }
+.say { margin: 0 0 12px; }
+.say strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--gold); letter-spacing: 0.02em; }
+.check-side > .btn { width: 100%; }
+.preview { margin-top: 12px; }
+/* Not mirrored: the preview shows you as the other people on the call see you. */
+.preview video { width: 100%; background: var(--stage); display: block; border: 1px solid var(--gold-rule); }
+.preview .actions { margin: 10px 0; }
+.status { color: var(--ink-muted); font-size: 0.86rem; margin: 16px 0 0; }
+
+/* ---- Footer ------------------------------------------------------------------ */
+.footer {
+  padding: 16px 20px calc(16px + var(--safe-bottom)); color: var(--ink-muted); font-size: 0.85rem; text-align: center;
+  border-top: 1px solid var(--gold-rule); background: var(--surface-sunk);
+}
 .footer p { margin: 2px 0; }
 
 /* Load-failure notice: hidden at first so it doesn't flash; main.js removes it. */
 .boot-error {
   position: sticky; top: 0; z-index: 10; margin: 0; padding: 12px 20px;
-  background: var(--stop); color: #fff; visibility: hidden;
+  background: var(--error-bg); color: var(--error-ink); visibility: hidden;
   animation: boot-error-appear 0s linear 1.5s forwards !important;
 }
 .boot-error p { margin: 0 0 6px; }
 .boot-error code { font-family: var(--mono); }
 @keyframes boot-error-appear { to { visibility: visible; } }
 
+/* ---- Phones ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .masthead-inner { padding: 20px 14px 18px; }
+  .brand { font-size: 1.45rem; }
+  .tagline { flex-basis: 100%; text-align: center; padding-left: 0; border-left: 0; font-size: 0.72rem; }
+  .playbill { padding: 18px 12px 28px; }
+  .playbill-sheet { padding: 30px 20px 24px; }
+  .programme > li { padding-left: 0; }
+  .programme > li::before { position: static; display: block; margin-bottom: 2px; }
+  .mirror { --bulb: 10px; --pad: 22px; }
+  .instruction { padding: 12px 14px; }
+  .ready-inner { padding: 32px 17% 20px; }
+  .check-side { padding: 4px 16px 18px; }
+}
+
+/* Reduced motion: no transitions; everything lands in its final state at once. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+  .boot-error { animation-delay: 1.5s !important; }
 }
 @media (forced-colors: active) {
-  .meter-fill { background: Highlight; }
+  .vu-needle line { stroke: CanvasText; }
+  .bulb[data-on] { background: Highlight; }
+  .check-row li { -webkit-mask: none; mask: none; }
 }

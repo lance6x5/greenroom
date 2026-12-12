@@ -40,8 +40,8 @@
     const h = g.state.meterHistory.slice();
     const max = Math.max(...h), min = Math.min(...h);
     check("the mic meter moves", h.length > 20 && max - min > 6 && max > -60, `${h.length} readings, ${min.toFixed(0)}…${max.toFixed(0)} dB`);
-    const fill = parseFloat(/** @type {HTMLElement} */ ($("#meter-fill")).style.width);
-    check("meter is a labeled role=meter", $("#meter")?.getAttribute("role") === "meter" && !!$("#meter")?.getAttribute("aria-label") && Number.isFinite(fill));
+    const level = parseFloat(/** @type {HTMLElement} */ ($("#meter")).style.getPropertyValue("--level"));
+    check("meter is a labeled role=meter that drives the VU needle", $("#meter")?.getAttribute("role") === "meter" && !!$("#meter")?.getAttribute("aria-label") && Number.isFinite(level) && !!$("#meter-needle"), String(level));
 
     // The fake camera shows no face.
     const live = $("#instruction");

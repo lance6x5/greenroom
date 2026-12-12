@@ -22,6 +22,8 @@ const MIME = {
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
   ".wasm": "application/wasm",
   ".task": "application/octet-stream",
   ".md": "text/plain; charset=utf-8",

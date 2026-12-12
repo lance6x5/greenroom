@@ -2,13 +2,17 @@
 // Offline support. Network first (so updates show up at once), falling back
 // to the cache when offline. Same-origin GET requests only; every path is
 // relative to this file, so it works at any sub-path (e.g. GitHub Pages).
-const VERSION = "0.1.3";
+const VERSION = "0.2.0";
 const CACHE = `greenroom-${VERSION}`;
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "icons/icon.svg",
+  "fonts/limelight-latin-400-normal.woff",
+  "fonts/figtree-latin-400-normal.woff2",
+  "fonts/figtree-latin-600-normal.woff2",
+  "fonts/figtree-latin-700-normal.woff2",
   "src/ui/styles.css",
   "src/app/main.js",
   "src/app/settings.js",

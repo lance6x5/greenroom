@@ -27,9 +27,13 @@ const PINNED = {
   "vendor/mediapipe/wasm/vision_wasm_internal.js": "2aa5fd3fdd3d8208cd7587df0bb19fb6925c4ea16a76dd025aedc1f64d6a6309",
   "vendor/mediapipe/wasm/vision_wasm_internal.wasm": "225bc06c0f51a9cf31fea0e9e0b0243e9e01fb5ef332cc1a7fa6656dbdfdaabf",
   "models/face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "fonts/limelight-latin-400-normal.woff": "a8bbe5044292690489165012f1544ef48f200967eaeb7448f79acd9bf0950d40",
+  "fonts/figtree-latin-400-normal.woff2": "6bb15b2794673fdf34d6cb3967ef43fc455b0cfc45edb8b60c771ad059ebdc8e",
+  "fonts/figtree-latin-600-normal.woff2": "68a672ca99ef4eaa642d689724e3b97b5915353486f863f592761e7f5b005835",
+  "fonts/figtree-latin-700-normal.woff2": "857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3",
 };
 
-test("vendored MediaPipe files and the model match their pinned SHA-256", () => {
+test("vendored MediaPipe files, the model and the fonts match their pinned SHA-256", () => {
   for (const [file, hash] of Object.entries(PINNED)) {
     const got = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, file))).digest("hex");
     assert.equal(got, hash, file);
@@ -50,7 +54,7 @@ test("no stray product or personal names in first-party files", () => {
   // Built from pieces so this file doesn't match itself.
   const banned = new RegExp(["r" + "²", "r" + "2", "raj" + "at", "raj" + "an", "r-" + "squared"].join("|"), "i");
   for (const f of walk(".")) {
-    if (/\.(png|wasm|task)$/.test(f)) continue;
+    if (/\.(png|wasm|task|woff2?)$/.test(f)) continue;
     assert.doesNotMatch(read(f), banned, f);
   }
 });

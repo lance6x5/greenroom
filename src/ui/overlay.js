@@ -3,7 +3,9 @@
 // Light guides over the mirrored self-view: a dashed line a third from the
 // top (where the eyes should sit), a center tick, and the face box.
 
-const COLORS = { pass: "#8FE0B8", warn: "#FFC266", fail: "#FF9A90" };
+// Over the (always dark) video, in the cue line's tints; the guides are cream.
+const COLORS = { pass: "#9BE3B4", warn: "#FFC266", fail: "#FF9A90" };
+const GUIDE = "rgb(243 233 210 / 0.55)";
 
 /**
  * @param {HTMLCanvasElement} canvas
@@ -28,7 +30,7 @@ export function drawOverlay(canvas, frame, face, level) {
   const ox = (cw - vw) / 2, oy = (ch - vh) / 2;
 
   ctx.lineWidth = 1.5 * dpr;
-  ctx.strokeStyle = "rgb(255 255 255 / 0.55)";
+  ctx.strokeStyle = GUIDE;
   ctx.setLineDash([6 * dpr, 6 * dpr]);
   ctx.beginPath();
   ctx.moveTo(ox, oy + vh / 3);
@@ -47,7 +49,7 @@ export function drawOverlay(canvas, frame, face, level) {
   const b = face.box;
   const x = ox + (frame.width - (b.x + b.width)) * s;
   const y = oy + b.y * s;
-  ctx.strokeStyle = level ? COLORS[level] : "#fff";
+  ctx.strokeStyle = level ? COLORS[level] : "#F3E9D2";
   ctx.lineWidth = 2 * dpr;
   const t = 12 * dpr, w = b.width * s, h = b.height * s;
   // Corner brackets rather than a full box: quieter.

@@ -10,6 +10,8 @@
 *.wasm binary
 *.task binary
 *.png binary
+*.woff binary
+*.woff2 binary
 
 # Pinned by SHA-256 in tests/unit/vendor.test.js: keep byte-for-byte.
 vendor/** -text
